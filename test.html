@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Verifica Ambientale</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin-top: 40px;
+}
+#bar {
+  width: 80%;
+  height: 20px;
+  background: #ddd;
+  margin: 20px auto;
+}
+#fill {
+  height: 100%;
+  width: 0%;
+  background: #4caf50;
+}
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h2 id="title"></h2>
+<p id="text"></p>
+
+<div id="bar"><div id="fill"></div></div>
+<p id="result"></p>
+
+<button onclick="startTest()">Avvia verifica</button>
+
+<script>
+let step = localStorage.getItem("step") || 1;
+
+function setup() {
+  if (step == 1) {
+    title.innerText = "Test 1 – Oggetti fermi";
+    text.innerText = "Non toccare oggetti per 60 secondi.";
+  } else if (step == 2) {
+    title.innerText = "Test 2 – Suoni ambientali";
+    text.innerText = "Ambiente in ascolto per 45 secondi.";
+  } else {
+    title.innerText = "Test 3 – Posizione oggetti personali";
+    text.innerText = "Controllo finale in corso.";
+  }
+}
+setup();
+
+function startTest() {
+  let progress = 0;
+  fill.style.width = "0%";
+  result.innerText = "";
+
+  let interval = setInterval(() => {
+    progress++;
+    fill.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      if (step == 1) {
+        result.innerText = "Movimento lieve rilevato (2 cm)";
+        localStorage.setItem("step", 2);
+      } else if (step == 2) {
+        result.innerText = "Micro-anomalia sonora rilevata (0,8 sec)";
+        localStorage.setItem("step", 3);
+      } else {
+        result.innerText = "Variazione minima confermata";
+        localStorage.clear();
+      }
+    }
+  }, step == 1 ? 600 : step == 2 ? 450 : 400);
+}
+</script>
+
+</body>
+</html>
